@@ -1,6 +1,6 @@
 module github.com/appleboy/drone-scp
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/appleboy/com v1.2.2
