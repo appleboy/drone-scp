@@ -4,7 +4,6 @@ import (
 	"io"
 	"log"
 	"os"
-	"os/exec"
 	"os/user"
 	"path/filepath"
 	"reflect"
@@ -16,6 +15,13 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
 )
+
+// ignoreSSHAgent keeps a running SSH agent from supplying keys, so the test
+// authenticates only with the credentials it configures.
+func ignoreSSHAgent(t *testing.T) {
+	t.Helper()
+	t.Setenv("SSH_AUTH_SOCK", "")
+}
 
 func TestMissingAllConfig(t *testing.T) {
 	var plugin Plugin
