@@ -418,15 +418,11 @@ func (p *Plugin) Exec() error {
 	}
 
 	//nolint:forbidigo // Preserve the plugin CLI output format on stdout.
-	fmt.Println("===================================================")
+	fmt.Println("==============================================")
 	//nolint:forbidigo // Preserve the plugin CLI output format on stdout.
-	fmt.Println(
-		"✅ Successfully executed transfer data to all host",
-	)
+	fmt.Println("✅ Successfully transferred data to all hosts.")
 	//nolint:forbidigo // Preserve the plugin CLI output format on stdout.
-	fmt.Println(
-		"===================================================",
-	)
+	fmt.Println("==============================================")
 
 	return nil
 }
