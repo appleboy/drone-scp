@@ -242,6 +242,12 @@ tar_exec
 overwrite
 : use `--overwrite` flag with tar
 
+unlink_first
+: use `--unlink-first` flag with tar, remove files before extracting new ones
+
+tar_dereference
+: use `--dereference` flag with tar, follow symbolic links when copying
+
 proxy_host
 : proxy hostname or IP
 
