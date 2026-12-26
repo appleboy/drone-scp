@@ -1,16 +1,15 @@
 # drone-scp
 
-[簡體中文](README.zh-cn.md) | [English](README.md)
+[English](README.md) | [簡體中文](README.zh-cn.md)
 
-[![GoDoc](https://godoc.org/github.com/appleboy/drone-scp?status.svg)](https://godoc.org/github.com/appleboy/drone-scp)
+[![GoDoc](https://pkg.go.dev/badge/github.com/appleboy/drone-scp.svg)](https://pkg.go.dev/github.com/appleboy/drone-scp)
 [![Lint and Testing](https://github.com/appleboy/drone-scp/actions/workflows/testing.yml/badge.svg)](https://github.com/appleboy/drone-scp/actions/workflows/testing.yml)
 [![codecov](https://codecov.io/gh/appleboy/drone-scp/branch/master/graph/badge.svg)](https://codecov.io/gh/appleboy/drone-scp)
-[![Go Report Card](https://goreportcard.com/badge/github.com/appleboy/drone-scp)](https://goreportcard.com/report/github.com/appleboy/drone-scp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/appleboy/drone-scp.svg)](https://hub.docker.com/r/appleboy/drone-scp/)
 
 複製檔案和工件通過 SSH 使用二進制檔案、docker 或 [Drone CI](http://docs.drone.io/)。
 
-[English](README.md) | [简体中文](README.zh-cn.md)
+[English](README.md) | [簡體中文](README.zh-cn.md)
 
 ## 功能
 
