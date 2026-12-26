@@ -4,7 +4,6 @@ import (
 	"io"
 	"log"
 	"os"
-	"os/exec"
 	"os/user"
 	"path/filepath"
 	"reflect"
@@ -16,6 +15,13 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
 )
+
+// ignoreSSHAgent keeps a running SSH agent from supplying keys, so the test
+// authenticates only with the credentials it configures.
+func ignoreSSHAgent(t *testing.T) {
+	t.Helper()
+	t.Setenv("SSH_AUTH_SOCK", "")
+}
 
 func TestMissingAllConfig(t *testing.T) {
 	var plugin Plugin
@@ -68,11 +74,7 @@ func TestTrimElement(t *testing.T) {
 }
 
 func TestSCPFileFromPublicKey(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -118,11 +120,7 @@ func TestSCPFileFromPublicKey(t *testing.T) {
 }
 
 func TestSCPFileFromPublicKeyWithPassphrase(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -198,11 +196,7 @@ func getHostPublicKeyFile(keypath string) (ssh.PublicKey, error) {
 }
 
 func TestSCPFileFromPublicKeyWithFingerprint(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -240,11 +234,7 @@ func TestSCPFileFromPublicKeyWithFingerprint(t *testing.T) {
 }
 
 func TestSCPWildcardFileList(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -316,11 +306,7 @@ func TestSCPFromProxySetting(t *testing.T) {
 }
 
 func TestStripComponentsFlag(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -389,11 +375,7 @@ func TestUseInsecureCipherFlag(t *testing.T) {
 }
 
 func TestIgnoreList(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -823,11 +805,7 @@ func TestPlugin_buildTarArgs(t *testing.T) {
 }
 
 func TestTargetFolderWithSpaces(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -862,11 +840,7 @@ func TestTargetFolderWithSpaces(t *testing.T) {
 }
 
 func TestHostPortString(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
@@ -1018,11 +992,7 @@ func TestPlugin_hostPort(t *testing.T) {
 }
 
 func TestIgnoreFolder(t *testing.T) {
-	if os.Getenv("SSH_AUTH_SOCK") != "" {
-		if err := exec.Command("eval", "`ssh-agent -k`").Run(); err != nil {
-			t.Fatalf("exec: %v", err)
-		}
-	}
+	ignoreSSHAgent(t)
 
 	u, err := user.Lookup("drone-scp")
 	if err != nil {
